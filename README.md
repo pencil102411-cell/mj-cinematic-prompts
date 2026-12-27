@@ -1,3 +1,6 @@
+> **本仓库已并入 [mj-v9-prompts](https://github.com/pencil102411-cell/mj-v9-prompts)，不再单独更新。**
+> 新的安装和更新方法见新仓库的 README。这里保留旧版本供查阅，已设为只读归档。
+
 # mj-cinematic-prompts · MJ V9 场景图与分镜单帧
 
 给 Claude Code 和 Codex 用的 skill：为 Midjourney V9 写场景图和分镜单帧的提示词。题材通用，画幅 16:9 或 21:9、清晰或胶片颗粒由你选。
