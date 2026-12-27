@@ -1,0 +1,11 @@
+# 出图、角色档案和临时文件放在用户自己的项目目录，不入库
+/角色档案/
+/场景档案/
+/output/
+/outputs/
+/tmp/
+
+.env
+.env.*
+Thumbs.db
+.DS_Store

@@ -1,49 +1,49 @@
-# MJ 真人影视提示词
+# mj-cinematic-prompts · MJ V9 场景图与分镜单帧
 
-适用于 **Codex 与 Claude Code** 的同一份skill，专门编写Midjourney图像提示词。默认真人影视、东方仙侠与国风角色、场景及叙事静帧；最终可复制提示词全部使用英文。
+给 Claude Code 和 Codex 用的 skill：为 Midjourney V9 写场景图和分镜单帧的提示词。题材通用，画幅 16:9 或 21:9、清晰或胶片颗粒由你选。
 
-## 两种方式
+## 能做什么
 
-| 方式 | 写法 |
+- **场景图**：先建场景设定表（空间形状、四面各有什么、主光、颜色），出无人主图，再从主图换角度、换光线。
+- **分镜单帧**：每个镜头一张图，停在动作发生前的那一刻，可以直接当视频首帧。不做多格分镜板。
+- **两种出图方式**：纯文字；已经在 MJ 里开了情绪板或个性化（P）时，写精简版。
+- **去油去脏**：避开进视频后会闪、会发油发脏的写法。
+- **反复修改**：改设定表里的值、清掉旧词，不往后追加。
+
+只写提示词，不替你提交生成，不处理图片。角色资产卡用 [mj-character-card](https://github.com/pencil102411-cell/mj-character-card)。
+
+## 安装
+
+把整个仓库放进 skills 目录：
+
+```powershell
+git clone https://github.com/pencil102411-cell/mj-cinematic-prompts.git "$env:USERPROFILE\.claude\skills\mj-cinematic-prompts"
+```
+
+Codex 换成 `$env:USERPROFILE\.codex\skills\mj-cinematic-prompts`。已经装过旧版的，先备份自己的改动再更新。
+
+## 使用示例
+
+- “用 MJ 出一个老城区裁缝铺的空场景，午后，16:9，纯文字。”
+- “这张主图选定了，给我反打角度和夜晚版。”
+- “把这段剧情拆成分镜，每镜一张，21:9，我开着情绪板。”
+- “把角色卡里的女主放进这个场景，中景。”
+
+## 目录
+
+| 文件 | 内容 |
 |---|---|
-| A：纯提示词 | 由文字交代主体、动作、构图、光色、材质与媒介 |
-| B：MJ情绪板／个性化 | 保留画面任务和关键细节，减少参考已承担的风格描述 |
+| `SKILL.md` | 流程、画幅、交付检查、返修表 |
+| `references/scene-images.md` | 场景设定表、主图、换角度、换光线、视频背景 |
+| `references/storyboard-frames.md` | 分镜单帧、景别、朝向、连续镜头、人物进场景 |
+| `references/light-and-texture.md` | 光线写法、去油去脏替换表 |
+| `references/mj-v9-parameters.md` | V9 参数、P 码、Edit Model |
+| `references/examples.md` | 示例提示词 |
 
-没有选择时先问；已选择的同组迭代不重复问。P码仅使用用户提供的真实配置，不编造代码、不把代码当作强度。
+## 来源和验证边界
 
-## 本机安装
-
-将本目录整份复制到对应个人skills目录，不要只复制 `SKILL.md`：
-
-- Codex：`~/.codex/skills/mj-cinematic-prompts/`（本机现有个人skills目录；自定义 `CODEX_HOME` 时使用该目录下的 `skills/`）。
-- Claude Code：`~/.claude/skills/mj-cinematic-prompts/`。
-
-Windows中的 `~` 指当前用户主目录。若目标已有同名skill，先保留自己的修改再更新。
-
-Codex调用：
-
-```text
-$mj-cinematic-prompts
-```
-
-Claude Code调用：
-
-```text
-/mj-cinematic-prompts
-```
-
-也可以说：“使用MJ真人影视提示词skill，纯文字模式，写一座清晨的白玉天宫，空场景，16:9。”
-
-Claude Code个人skill安装路径与斜杠调用方式见[官方文档](https://code.claude.com/docs/en/skills)。已运行的客户端如果未显示新skill，重新打开会话后查看。
-
-## 文件
-
-- [SKILL.md](SKILL.md)：两种模式、提问流程与输出规则，两端共用。
-- [去油去脏写法](references/anti-oil-grime.md)：默认写法。短句顺序、替换表、质感尾句（含细胶片颗粒），防止图进视频后发油发脏。
-- [画面写法](references/visual-writing.md)：人物、空间、材质、光色与叙事静帧。
-- [给视频当首帧](references/video-first-frame.md)：MJ 图当视频第一帧时的构图与取舍。
-- [MJ参数](references/mj-parameters.md)：P码、风格化、版本兼容及官方来源。
-- [A/B英文对照](references/mode-examples.md)：三类画面的六条提示词。
-- `agents/openai.yaml`：Codex可选展示信息；Claude Code直接读取 `SKILL.md`，无需此元数据。
-
-本skill只组织提示词，不附带MJ账号、API密钥、图片素材或自动出图服务。案例是新写提示词，未进行实际MJ出图验证。
+- 去油去脏、视频首帧、仙侠奇观来自本 skill 旧版的实战积累，旧版针对 V8.2。
+- 词序来自博主“影核”的 V9 角色卡实测，搬到场景上是推断，官方文档没提。
+- `--raw` 和胶片颗粒在一个室内场景上做过同种子对比：`--raw` 没有明显区别；颗粒区别明显，真实感更强，但有的画面会变糊，所以改成由用户选。
+- 参考了这些项目的方法，没有复制原文：[mj-asset-master](https://github.com/BCFeng0306/mj-asset-master)（编辑时场景图放第一张、三层空间）、[midjourney-realism](https://github.com/jessemetcalfe/midjourney-realism)（细节跟着景别走、V9 参数）、[short-drama-director](https://github.com/UncleWang2088/short-drama-director)（同场景多种光线、视频背景留空）、[midjourney-wuxia-environments](https://github.com/2053197099/midjourney-wuxia-environments)（大场景先写地形）、[ai-visual-director](https://github.com/jijiutong/ai-visual-director)（按四面锁定场景）、[midjourney-prompt-assistant](https://github.com/leolx0623-art/midjourney-prompt-assistant)（一镜一个功能、停在动作前）。
+- 分镜和 Edit Model 的写法还没有完成 V9 出图验证，`--stylize` 是起步值。
